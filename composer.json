@@ -56,7 +56,7 @@
     "pestphp/pest-plugin-faker": "^5.0",
     "pestphp/pest-plugin-laravel": "^5.0",
     "pestphp/pest-plugin-livewire": "^5.0",
-    "pestphp/pest-plugin-phpstan": "^5.0",
+    "pestphp/pest-plugin-phpstan": "^5.2",
     "pestphp/pest-plugin-profanity": "^5.0",
     "pestphp/pest-plugin-rector": "^5.0",
     "pestphp/pest-plugin-stressless": "^5.0",
@@ -110,6 +110,8 @@
     "oe:parallel": "./vendor/bin/pest --parallel",
     "oe:pest": "./vendor/bin/pest",
     "oe:tia": "./vendor/bin/pest --parallel --tia",
+    "oe:dirty": "./vendor/bin/pest --dirty",
+    "oe:mutate": "./vendor/bin/pest --mutate",
     "oe:pint": "./vendor/bin/pint --parallel",
     "oe:pint-check": "./vendor/bin/pint --test",
     "oe:profanity": "./vendor/bin/pest --profanity src tests",
@@ -140,6 +142,12 @@
     "release": "@php scripts/release.php",
     "post-create-project-cmd": [
       "@php scripts/configure.php"
+    ],
+    "post-install-cmd": [
+      "@php -r \"if (is_dir('.git') && file_exists('.githooks/pre-commit')) { is_dir('.git/hooks') || mkdir('.git/hooks', 0777, true); copy('.githooks/pre-commit', '.git/hooks/pre-commit'); chmod('.git/hooks/pre-commit', 0755); }\""
+    ],
+    "post-update-cmd": [
+      "@php -r \"if (is_dir('.git') && file_exists('.githooks/pre-commit')) { is_dir('.git/hooks') || mkdir('.git/hooks', 0777, true); copy('.githooks/pre-commit', '.git/hooks/pre-commit'); chmod('.git/hooks/pre-commit', 0755); }\""
     ]
   }
 }

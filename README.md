@@ -1,21 +1,60 @@
-# Groy Package (`oe2i/groy-package`)
+<div align="center">
 
-An opinionated Laravel 13 package starter kit.
+<h1>📦 GROY PACKAGE</h1>
+<p><strong>Opinionated Laravel 13 Package Starter Kit</strong> <a href="https://oe2i.com"><img src="https://img.shields.io/badge/%C2%A9%202026-Oe2i%E2%84%A2-black?style=flat-square" alt="© 2026 Oe2i™" valign="middle" /></a></p>
+
+[![CI](https://github.com/oe2i/groy-package/actions/workflows/ci.yml/badge.svg)](https://github.com/oe2i/groy-package/actions/workflows/ci.yml)
+[![Tests](https://github.com/oe2i/groy-package/actions/workflows/tests.yml/badge.svg)](https://github.com/oe2i/groy-package/actions/workflows/tests.yml)
+[![Latest Release](https://img.shields.io/github/v/release/oe2i/groy-package?style=flat-square)](https://github.com/oe2i/groy-package/releases)
+[![Total Downloads](https://img.shields.io/packagist/dt/oe2i/groy-package?style=flat-square)](https://packagist.org/packages/oe2i/groy-package)
+[![License](https://img.shields.io/github/license/oe2i/groy-package?style=flat-square)](LICENSE)
+
+[![PHP](https://img.shields.io/badge/PHP-8.5%2B-777BB4?style=flat-square&logo=php&logoColor=white)](https://www.php.net/)
+[![Laravel](https://img.shields.io/badge/Laravel-13.x-FF2D20?style=flat-square&logo=laravel&logoColor=white)](https://laravel.com/)
+[![PHPStan](https://img.shields.io/badge/PHPStan-level%20max-brightgreen?style=flat-square)](phpstan.neon)
+[![Pint](https://img.shields.io/badge/Code%20Style-Pint-orange?style=flat-square)](pint.json)
+[![Creator](https://img.shields.io/badge/Creator-Anthony%20Osawere%20%7C%20AO%E2%84%A2-blue?style=flat-square)](https://osawere.com)
+
+</div>
+
+**Groy Package** (`oe2i/groy-package`) is an opinionated Laravel 13 package starter kit by **Oe2i**, pre-configured with PHP 8.5, Orchestra Testbench, Pest 5, PHPStan (`level: max`), Laravel Pint, Rector, and Peck.
+
+<details>
+<summary>Table of Contents</summary>
+
+- [Requirements](#requirements)
+- [Quick Setup (via Composer)](#quick-setup-via-composer)
+- [Documentation](#documentation)
+- [Local Development & Verification](#local-development--verification)
+- [Releases](#releases)
+- [CI, Commits & Push Workflow](#ci-commits--push-workflow)
+- [Changelog](#changelog)
+- [Maintainer](#maintainer)
+
+</details>
+
+---
 
 ## Requirements
 
-- PHP `^8.5`
-- Laravel `^13.0`
+- **PHP** `^8.5`
+- **Laravel** `^13.0`
+- **Composer** `^2.x`
 
-## Installation
+---
+
+## Quick Setup (via Composer)
 
 Create a new Laravel 13 package from this starter kit:
 
 ```bash
 composer create-project oe2i/groy-package my-package
+cd my-package
 ```
 
-The `post-create-project-cmd` script (`scripts/configure.php`) will prompt for your new package name, PSR-4 namespace, and description, update all references, and remove itself automatically. See [docs/starter-kit.md](docs/starter-kit.md) for details.
+The `post-create-project-cmd` script ([`scripts/configure.php`](scripts/configure.php)) will prompt for your new package name (`vendor/package`), PSR-4 namespace, and description, update all references, and remove itself automatically. See [docs/starter-kit.md](docs/starter-kit.md) for details.
+
+---
 
 ## Documentation
 
@@ -25,9 +64,11 @@ The `post-create-project-cmd` script (`scripts/configure.php`) will prompt for y
 - [Using as a Package Starter Kit](docs/starter-kit.md)
 - [Contributing & Releases](docs/contributing.md)
 
+---
+
 ## Local Development & Verification
 
-1. **Install dependencies**:
+1. **Install dependencies** (also installs [`.githooks/pre-commit`](.githooks/pre-commit) for automatic Pint formatting):
    ```bash
    composer install
    ```
@@ -35,37 +76,41 @@ The `post-create-project-cmd` script (`scripts/configure.php`) will prompt for y
    - Ensure `tests/TestCase.php` extends `Orchestra\Testbench\TestCase` and registers `Groy\Package\Providers\PackageServiceProvider` in `getPackageProviders()`.
    - Run the test suite:
      ```bash
-     composer ao:pest
+     composer oe:pest
      ```
 3. **Run full quality & CI checks**:
    ```bash
-   composer ao:test
+   composer oe:test
    ```
 
 ### Available Scripts
 
 ```bash
-composer ao:pest        # Run Pest tests
-composer ao:coverage    # Run Pest with coverage
-composer ao:parallel    # Run Pest in parallel
-composer ao:type        # Type coverage check (min 90%)
-composer ao:stan        # PHPStan / Larastan analysis
-composer ao:pint        # Format code with Pint
-composer ao:pint-check  # Check code style without modifying
-composer ao:rector      # Run Rector
-composer ao:rector-dry  # Dry-run Rector
-composer ao:profanity   # Profanity check
-composer ao:check       # Validate composer.json, platform reqs, audit, outdated
+composer oe:pest        # Run Pest tests
+composer oe:dirty       # Run Pest tests on uncommitted changes
+composer oe:coverage    # Run Pest with coverage
+composer oe:parallel    # Run Pest in parallel
+composer oe:mutate      # Run Pest mutation testing
+composer oe:type        # Type coverage check (min 90%)
+composer oe:stan        # PHPStan / Larastan analysis
+composer oe:pint        # Format code with Pint
+composer oe:pint-check  # Check code style without modifying
+composer oe:rector      # Run Rector
+composer oe:rector-dry  # Dry-run Rector
+composer oe:profanity   # Profanity check
+composer oe:check       # Validate composer.json, platform reqs, audit, outdated
 composer oe:ci          # Full CI check
 composer release        # Create a tag / GitHub release (run from spartan)
 ```
 
-### Releases
+---
+
+## Releases
 
 **Workflow:**
-1. Develop and commit changes on `develop`.
-2. Merge `develop` into `spartan` when ready to release (or use `composer push:spartan` to run `oe:ci` before pushing).
-3. Run `composer release` from `spartan` to create the version tag and GitHub Release:
+1. Develop and commit changes on `main` (`.githooks/pre-commit` automatically formats staged PHP files with Pint).
+2. Merge `main` into `spartan` when ready to release (or use `composer push:spartan` to run `oe:ci` before pushing).
+3. Run `composer release` from `spartan` (or include `[release:major|minor|patch]` in a PR merged to `main` to trigger [`.github/workflows/release.yml`](.github/workflows/release.yml)):
 
 ```bash
 composer release -- <major|minor|patch> [--alpha|--beta|--rc]
@@ -73,16 +118,42 @@ composer release -- <major|minor|patch> [--alpha|--beta|--rc]
 
 **When to use each bump:**
 - **`patch`** (`v1.0.1`): Backwards-compatible bug fixes. Creates a git tag only (Composer installs it automatically).
-- **`minor`** (`v1.1.0`): Backwards-compatible new features. Creates a git tag and a GitHub Release marked as **Latest**.
-- **`major`** (`v2.0.0`): Breaking changes. Creates a git tag and a GitHub Release marked as **Latest**.
+- **`minor`** (`v1.1.0`): Backwards-compatible new features. Creates a git tag and a GitHub Release.
+- **`major`** (`v2.0.0`): Breaking changes. Creates a git tag and a GitHub Release.
 
 **Pre-release flags (optional with `major`, `minor`, or `patch`):**
-- **`--alpha`** (`v1.1.0-alpha.1`): Early/experimental work that may still change.
-- **`--beta`** (`v1.1.0-beta.1`): Feature-complete, undergoing testing and stabilization.
-- **`--rc`** (`v1.1.0-rc.1`): Release Candidate—ready for final verification before stable.
+- **`--alpha`** (`v1.1.0-alpha.1`): Early internal/experimental testing; unstable.
+- **`--beta`** (`v1.1.0-beta.1`): Feature-complete, undergoing broader testing.
+- **`--rc`** (`v1.1.0-rc.1`): Release Candidate—ready for final verification before stable release.
 
-Pre-releases create a GitHub Release flagged as **Pre-release** (never **Latest**). Running the same pre-release flag again increments its counter (e.g. `-alpha.1` → `-alpha.2`), and running without a pre-release flag promotes it to the stable version (e.g. `v1.1.0-rc.1` → `v1.1.0`).
+Pre-releases create a GitHub Release flagged as **Pre-release** (never **Latest**).
 
-## License
+---
 
-The MIT License (MIT). Please see [LICENSE](LICENSE) for more information.
+## CI, Commits & Push Workflow
+
+- Run `composer push:spartan` to execute `composer oe:ci` locally before pushing to `spartan`.
+- Follow the commit format defined in [.gitmessage](.gitmessage).
+
+---
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for a history of notable changes.
+
+---
+
+## Maintainer
+
+- **Anthony Osawere, AO™**
+  <br/>🌐 [osawere.com](https://osawere.com)
+  <br/>✉️ `anthony@osawere.com`
+  <br/><a href="https://dev-null.sh/@osawereao" title="dev-null.sh" aria-label="dev-null.sh"><img src=".github/assets/dev-null.svg" height="20" alt="dev-null.sh" /></a>&nbsp;&nbsp;<a href="https://www.linkedin.com/in/osawereao" title="LinkedIn" aria-label="LinkedIn"><img src="https://img.icons8.com/ios-filled/50/6B7280/linkedin.png" height="20" alt="LinkedIn" /></a>&nbsp;&nbsp;<a href="https://x.com/osawereao" title="X" aria-label="X"><img src="https://cdn.simpleicons.org/x/6B7280" height="20" alt="X" /></a>&nbsp;&nbsp;<a href="https://www.instagram.com/osawereao" title="Instagram" aria-label="Instagram"><img src="https://cdn.simpleicons.org/instagram/6B7280" height="20" alt="Instagram" /></a>&nbsp;&nbsp;<a href="https://www.tiktok.com/@osawereao" title="TikTok" aria-label="TikTok"><img src="https://cdn.simpleicons.org/tiktok/6B7280" height="20" alt="TikTok" /></a>&nbsp;&nbsp;<a href="https://www.youtube.com/@osawereao" title="YouTube" aria-label="YouTube"><img src="https://cdn.simpleicons.org/youtube/6B7280" height="20" alt="YouTube" /></a>
+
+## Support
+
+- 🐛 [Issues](https://github.com/oe2i/groy-package/issues)
+
+---
+
+Copyright © 2026 [Oe2i™](https://oe2i.com).

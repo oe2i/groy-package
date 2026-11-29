@@ -36,6 +36,7 @@ if ($composer !== false) {
 
 $files = [
     "{$root}/README.md",
+    "{$root}/AGENTS.md",
     "{$root}/src/Providers/PackageServiceProvider.php",
     "{$root}/tests/TestCase.php",
     "{$root}/tests/Pest.php",
