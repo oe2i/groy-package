@@ -26,5 +26,8 @@ jobs:
       - name: Install Composer dependencies
         run: composer install --no-interaction --prefer-dist --no-progress
 
+      - name: Install Aspell for Peck
+        run: sudo apt-get update && sudo apt-get install -y aspell aspell-en
+
       - name: Run CI Checks
         run: composer oe:ci

@@ -97,9 +97,19 @@ composer oe:pint        # Format code with Pint
 composer oe:pint-check  # Check code style without modifying
 composer oe:rector      # Run Rector
 composer oe:rector-dry  # Dry-run Rector
+composer oe:peck        # Run Peck spell/typo checker
 composer oe:profanity   # Profanity check
 composer oe:check       # Validate composer.json, platform reqs, audit, outdated
+composer oe:health      # Diagnose composer setup, outdated packages, dependency tree
+composer oe:test        # Run profanity, type coverage, coverage, Pint, Rector dry-run, Peck, PHPStan
 composer oe:ci          # Full CI check
+composer lint           # Apply Rector and Pint formatting fixes
+composer lint:check     # Check Pint formatting and Rector rules
+composer types:check    # Run PHPStan / Larastan static analysis
+composer test:type-coverage # Enforce minimum 90% Pest type coverage
+composer ci:check       # Alias for oe:ci
+composer oe:init        # Initialize package name, namespace, and description
+composer oe:push-spartan # Run full CI checks and push to spartan
 composer release        # Create a tag / GitHub release (run from spartan)
 ```
 
@@ -109,7 +119,7 @@ composer release        # Create a tag / GitHub release (run from spartan)
 
 **Workflow:**
 1. Develop and commit changes on `main` (`.githooks/pre-commit` automatically formats staged PHP files with Pint).
-2. Merge `main` into `spartan` when ready to release (or use `composer push:spartan` to run `oe:ci` before pushing).
+2. Merge `main` into `spartan` when ready to release (or use `composer oe:push-spartan` to run `oe:ci` before pushing).
 3. Run `composer release` from `spartan` (or include `[release:major|minor|patch]` in a PR merged to `main` to trigger [`.github/workflows/release.yml`](.github/workflows/release.yml)):
 
 ```bash
@@ -132,7 +142,7 @@ Pre-releases create a GitHub Release flagged as **Pre-release** (never **Latest*
 
 ## CI, Commits & Push Workflow
 
-- Run `composer push:spartan` to execute `composer oe:ci` locally before pushing to `spartan`.
+- Run `composer oe:push-spartan` to execute `composer oe:ci` locally before pushing to `spartan`.
 - Follow the commit format defined in [.gitmessage](.gitmessage).
 
 ---
