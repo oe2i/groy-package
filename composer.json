@@ -114,6 +114,7 @@
     "oe:mutate": "./vendor/bin/pest --mutate",
     "oe:pint": "./vendor/bin/pint --parallel",
     "oe:pint-check": "./vendor/bin/pint --test",
+    "oe:peck": "./vendor/bin/peck",
     "oe:profanity": "./vendor/bin/pest --profanity src tests",
     "oe:rector": "./vendor/bin/rector",
     "oe:rector-dry": "./vendor/bin/rector process --dry-run",
@@ -128,6 +129,8 @@
       "@oe:coverage",
       "@php -r \"print(PHP_EOL.'▶ Running pint…'.PHP_EOL);\"",
       "@oe:pint",
+      "@php -r \"print(PHP_EOL.'▶ Running rector dry-run…'.PHP_EOL);\"",
+      "@oe:rector-dry",
       "@php -r \"print(PHP_EOL.'▶ Running phpstan…'.PHP_EOL);\"",
       "@oe:stan"
     ],
@@ -140,6 +143,7 @@
       "git push origin spartan"
     ],
     "release": "@php scripts/release.php",
+    "oe:init": "@php scripts/configure.php",
     "post-create-project-cmd": [
       "@php scripts/configure.php"
     ],
@@ -149,5 +153,28 @@
     "post-update-cmd": [
       "@php -r \"if (is_dir('.git') && file_exists('.githooks/pre-commit')) { is_dir('.git/hooks') || mkdir('.git/hooks', 0777, true); copy('.githooks/pre-commit', '.git/hooks/pre-commit'); chmod('.git/hooks/pre-commit', 0755); }\""
     ]
+  },
+  "scripts-descriptions": {
+    "oe:check": "Validate composer.json, platform requirements, audit, and outdated dependencies",
+    "oe:health": "Diagnose composer setup, outdated packages, and dependency tree",
+    "oe:coverage": "Run Pest test suite with code coverage",
+    "oe:parallel": "Run Pest test suite in parallel",
+    "oe:pest": "Run Pest test suite",
+    "oe:tia": "Run Pest with Test Impact Analysis",
+    "oe:dirty": "Run Pest on uncommitted changes",
+    "oe:mutate": "Run Pest mutation testing",
+    "oe:pint": "Format code with Laravel Pint",
+    "oe:pint-check": "Verify Laravel Pint formatting without modifying files",
+    "oe:peck": "Run Peck spell/typo checker",
+    "oe:profanity": "Run Pest profanity check on src and tests",
+    "oe:rector": "Apply Rector refactoring rules",
+    "oe:rector-dry": "Dry-run Rector refactoring rules",
+    "oe:stan": "Run PHPStan / Larastan static analysis",
+    "oe:type": "Enforce minimum 90% Pest type coverage",
+    "oe:test": "Run profanity, type coverage, tests with coverage, Pint, Rector dry-run, Peck, and PHPStan",
+    "oe:ci": "Run the full CI verification suite",
+    "oe:init": "Initialize package name, PSR-4 namespace, and description",
+    "push:spartan": "Run full CI checks and push to the spartan branch",
+    "release": "Create a release tag and GitHub release"
   }
 }

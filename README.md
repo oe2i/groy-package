@@ -97,9 +97,14 @@ composer oe:pint        # Format code with Pint
 composer oe:pint-check  # Check code style without modifying
 composer oe:rector      # Run Rector
 composer oe:rector-dry  # Dry-run Rector
+composer oe:peck        # Run Peck spell/typo checker
 composer oe:profanity   # Profanity check
 composer oe:check       # Validate composer.json, platform reqs, audit, outdated
+composer oe:health      # Diagnose composer setup, outdated packages, dependency tree
+composer oe:test        # Run profanity, type coverage, coverage, Pint, Rector dry-run, Peck, PHPStan
 composer oe:ci          # Full CI check
+composer oe:init        # Initialize package name, namespace, and description
+composer push:spartan   # Run full CI checks and push to spartan
 composer release        # Create a tag / GitHub release (run from spartan)
 ```
 
