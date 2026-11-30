@@ -138,7 +138,18 @@
       "Composer\\Config::disableProcessTimeout",
       "@oe:test"
     ],
-    "push:spartan": [
+    "lint": [
+      "@oe:rector",
+      "@oe:pint"
+    ],
+    "lint:check": [
+      "@oe:pint-check",
+      "@oe:rector-dry"
+    ],
+    "types:check": "@oe:stan",
+    "test:type-coverage": "@oe:type",
+    "ci:check": "@oe:ci",
+    "oe:push-spartan": [
       "@oe:ci",
       "git push origin spartan"
     ],
@@ -173,8 +184,13 @@
     "oe:type": "Enforce minimum 90% Pest type coverage",
     "oe:test": "Run profanity, type coverage, tests with coverage, Pint, Rector dry-run, Peck, and PHPStan",
     "oe:ci": "Run the full CI verification suite",
+    "lint": "Apply Rector and Laravel Pint formatting fixes",
+    "lint:check": "Verify Laravel Pint formatting and Rector rules without modifying files",
+    "types:check": "Run PHPStan / Larastan static analysis",
+    "test:type-coverage": "Enforce minimum 90% Pest type coverage",
+    "ci:check": "Run the full CI verification suite",
     "oe:init": "Initialize package name, PSR-4 namespace, and description",
-    "push:spartan": "Run full CI checks and push to the spartan branch",
+    "oe:push-spartan": "Run full CI checks and push to the spartan branch",
     "release": "Create a release tag and GitHub release"
   }
 }
