@@ -5,7 +5,7 @@
 
 [![CI](https://github.com/oe2i/groy-package/actions/workflows/ci.yml/badge.svg)](https://github.com/oe2i/groy-package/actions/workflows/ci.yml)
 [![Tests](https://github.com/oe2i/groy-package/actions/workflows/tests.yml/badge.svg)](https://github.com/oe2i/groy-package/actions/workflows/tests.yml)
-[![Latest Release](https://img.shields.io/github/v/release/oe2i/groy-package?style=flat-square)](https://github.com/oe2i/groy-package/releases)
+[![Latest Release](https://img.shields.io/github/v/release/oe2i/groy-package?style=flat-square&include_prereleases)](https://github.com/oe2i/groy-package/releases)
 [![Total Downloads](https://img.shields.io/packagist/dt/oe2i/groy-package?style=flat-square)](https://packagist.org/packages/oe2i/groy-package)
 [![License](https://img.shields.io/github/license/oe2i/groy-package?style=flat-square)](LICENSE)
 
