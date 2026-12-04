@@ -62,6 +62,8 @@ The `post-create-project-cmd` script ([`scripts/configure.php`](scripts/configur
 - [Configuration](docs/configuration.md)
 - [Testing with Orchestra Testbench](docs/testing.md)
 - [Using as a Package Starter Kit](docs/starter-kit.md)
+- [Stopwatch](docs/stopwatch.md)
+- [Intl](docs/intl.md)
 - [Contributing & Releases](docs/contributing.md)
 
 ---
