@@ -37,7 +37,9 @@
   "require": {
     "php": "^8.5",
     "laravel/framework": "^13.0",
-    "laravel/prompts": "^0.3.27"
+    "laravel/prompts": "^0.3.27",
+    "symfony/intl": "^8.2",
+    "symfony/stopwatch": "^8.2"
   },
   "require-dev": {
     "driftingly/rector-laravel": "^2.7",
