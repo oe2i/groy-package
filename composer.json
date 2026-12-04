@@ -155,10 +155,7 @@
       "@oe:ci",
       "git push origin spartan"
     ],
-    "oe:release": [
-      "@oe:push-spartan",
-      "@php scripts/release.php"
-    ],
+    "oe:release": "@php scripts/release.php --ci",
     "release": "@php scripts/release.php",
     "oe:init": "@php scripts/configure.php",
     "post-create-project-cmd": [

@@ -10,14 +10,24 @@ if ($currentBranch !== $allowedBranch) {
     exit(1);
 }
 
-$bump = $argv[1] ?? null;
-$preFlag = $argv[2] ?? null;
+$args = array_values(array_filter(array_slice($argv, 1), static fn (string $arg): bool => $arg !== '--ci'));
+$runCi = in_array('--ci', $argv, true);
+
+$bump = $args[0] ?? null;
+$preFlag = $args[1] ?? null;
 $preMap = ['--alpha' => 'alpha', '--beta' => 'beta', '--rc' => 'rc'];
 $preType = $preMap[$preFlag] ?? null;
 
 if (! in_array($bump, ['major', 'minor', 'patch'], true) || ($preFlag !== null && $preType === null)) {
-    fwrite(STDERR, "Usage: composer release -- <major|minor|patch> [--alpha|--beta|--rc]\n");
+    fwrite(STDERR, "Usage: composer oe:release -- <major|minor|patch> [--alpha|--beta|--rc]\n");
     exit(1);
+}
+
+if ($runCi) {
+    passthru('composer oe:push-spartan', $ciExit);
+    if ($ciExit !== 0) {
+        exit($ciExit);
+    }
 }
 
 $nullRedirect = DIRECTORY_SEPARATOR === '\\' ? '2>NUL' : '2>/dev/null';
