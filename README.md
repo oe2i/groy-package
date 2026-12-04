@@ -24,11 +24,12 @@
 <summary>Table of Contents</summary>
 
 - [Requirements](#requirements)
-- [Quick Setup (via Composer)](#quick-setup-via-composer)
+- [Building a Package (Using This Starter Kit)](#building-a-package-using-this-starter-kit)
 - [Documentation](#documentation)
-- [Local Development & Verification](#local-development--verification)
-- [Releases](#releases)
-- [CI, Commits & Push Workflow](#ci-commits--push-workflow)
+- [Contributing to This Starter Kit](#contributing-to-this-starter-kit)
+  - [Local Development & Verification](#local-development--verification)
+  - [Releases](#releases)
+  - [CI, Commits & Push Workflow](#ci-commits--push-workflow)
 - [Changelog](#changelog)
 - [Maintainer](#maintainer)
 
@@ -44,7 +45,7 @@
 
 ---
 
-## Quick Setup (via Composer)
+## Building a Package (Using This Starter Kit)
 
 Create a new Laravel 13 package from this starter kit:
 
@@ -53,7 +54,13 @@ composer create-project oe2i/groy-package my-package
 cd my-package
 ```
 
-The `post-create-project-cmd` script ([`scripts/configure.php`](scripts/configure.php)) will prompt for your new package name (`vendor/package`), PSR-4 namespace, and description, update all references, and remove itself automatically. See [docs/starter-kit.md](docs/starter-kit.md) for details.
+The `post-create-project-cmd` script ([`scripts/configure.php`](scripts/configure.php)) will prompt for your new package name (`vendor/package`), PSR-4 namespace, and description, update all references, and remove itself automatically. If you cloned the repository instead of using `create-project`, run:
+
+```bash
+composer oe:init
+```
+
+See [docs/starter-kit.md](docs/starter-kit.md) for details.
 
 ---
 
@@ -69,7 +76,11 @@ The `post-create-project-cmd` script ([`scripts/configure.php`](scripts/configur
 
 ---
 
-## Local Development & Verification
+## Contributing to This Starter Kit
+
+The sections below are for maintaining and contributing to `oe2i/groy-package` itself.
+
+### Local Development & Verification
 
 1. **Install dependencies** (also installs [`.githooks/pre-commit`](.githooks/pre-commit) for automatic Pint formatting):
    ```bash
