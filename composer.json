@@ -155,6 +155,10 @@
       "@oe:ci",
       "git push origin spartan"
     ],
+    "oe:release": [
+      "@oe:push-spartan",
+      "@php scripts/release.php"
+    ],
     "release": "@php scripts/release.php",
     "oe:init": "@php scripts/configure.php",
     "post-create-project-cmd": [
@@ -193,6 +197,7 @@
     "ci:check": "Run the full CI verification suite",
     "oe:init": "Initialize package name, PSR-4 namespace, and description",
     "oe:push-spartan": "Run full CI checks and push to the spartan branch",
+    "oe:release": "Run full CI checks, push spartan, and create a release",
     "release": "Create a release tag and GitHub release"
   }
 }

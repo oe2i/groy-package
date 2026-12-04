@@ -70,6 +70,19 @@ if ($latestTag === '') {
 
 echo "Bumping {$bump}: ".($latestTag !== '' ? $latestTag : 'none')." -> {$newTag}\n";
 
+foreach ([
+    'git checkout main',
+    'git merge spartan',
+    'git push origin main',
+] as $cmd) {
+    passthru($cmd, $cmdExit);
+    if ($cmdExit !== 0) {
+        fwrite(STDERR, "Failed running '{$cmd}'.\n");
+        passthru('git checkout spartan');
+        exit($cmdExit);
+    }
+}
+
 passthru("git tag -a {$newTag} -m \"Release {$newTag}\"", $tagExit);
 if ($tagExit !== 0) {
     fwrite(STDERR, "Failed to create git tag {$newTag}.\n");
@@ -94,4 +107,10 @@ if ($preType !== null) {
     }
 }
 
-echo "Released {$newTag} successfully.\n";
+passthru('git checkout spartan', $checkoutExit);
+if ($checkoutExit !== 0) {
+    fwrite(STDERR, "Released {$newTag}, but failed to switch back to '{$allowedBranch}'.\n");
+    exit($checkoutExit);
+}
+
+echo "Released {$newTag} on main and switched back to {$allowedBranch}.\n";

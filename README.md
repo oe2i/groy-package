@@ -112,7 +112,8 @@ composer test:type-coverage # Enforce minimum 90% Pest type coverage
 composer ci:check       # Alias for oe:ci
 composer oe:init        # Initialize package name, namespace, and description
 composer oe:push-spartan # Run full CI checks and push to spartan
-composer release        # Create a tag / GitHub release (run from spartan)
+composer oe:release      # Run CI, push spartan, merge to main, and release
+composer release         # Merge spartan to main and create a tag / GitHub release
 ```
 
 ---
@@ -122,10 +123,10 @@ composer release        # Create a tag / GitHub release (run from spartan)
 **Workflow:**
 1. Develop and commit changes on `main` (`.githooks/pre-commit` automatically formats staged PHP files with Pint).
 2. Merge `main` into `spartan` when ready to release (or use `composer oe:push-spartan` to run `oe:ci` before pushing).
-3. Run `composer release` from `spartan` (or include `[release:major|minor|patch]` in a PR merged to `main` to trigger [`.github/workflows/release.yml`](.github/workflows/release.yml)):
+3. Run `composer oe:release` (or `composer release`) from `spartan`—this runs CI, pushes `spartan`, merges `spartan` into `main`, creates the tag/GitHub release on `main`, and switches back to `spartan` (or include `[release:major|minor|patch]` in a PR merged to `main` to trigger [`.github/workflows/release.yml`](.github/workflows/release.yml)):
 
 ```bash
-composer release -- <major|minor|patch> [--alpha|--beta|--rc]
+composer oe:release -- <major|minor|patch> [--alpha|--beta|--rc]
 ```
 
 **When to use each bump:**
