@@ -13,6 +13,7 @@
 [![Laravel](https://img.shields.io/badge/Laravel-13.x-FF2D20?style=flat-square&logo=laravel&logoColor=white)](https://laravel.com/)
 [![PHPStan](https://img.shields.io/badge/PHPStan-level%20max-brightgreen?style=flat-square)](phpstan.neon)
 [![Pint](https://img.shields.io/badge/Code%20Style-Pint-orange?style=flat-square)](pint.json)
+[![Rector](https://img.shields.io/badge/Rector-Laravel%2013-green?style=flat-square)](rector.php)
 [![Creator](https://img.shields.io/badge/Creator-Anthony%20Osawere,%20AO%E2%84%A2-blue?style=flat-square)](https://osawere.com)
 
 </div>
