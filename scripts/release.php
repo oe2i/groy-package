@@ -20,7 +20,19 @@ if (! in_array($bump, ['major', 'minor', 'patch'], true) || ($preFlag !== null &
     exit(1);
 }
 
-$latestTag = trim((string) shell_exec('git describe --tags --abbrev=0 2>NUL'));
+$nullRedirect = DIRECTORY_SEPARATOR === '\\' ? '2>NUL' : '2>/dev/null';
+$tagsOutput = trim((string) shell_exec("git tag --sort=-v:refname {$nullRedirect}"));
+$latestTag = '';
+
+if ($tagsOutput !== '') {
+    foreach (explode("\n", $tagsOutput) as $tag) {
+        $tag = trim($tag);
+        if (preg_match('/^v\d+\.\d+\.\d+(?:-(?:alpha|beta|rc)\.\d+)?$/', $tag) === 1) {
+            $latestTag = $tag;
+            break;
+        }
+    }
+}
 
 if ($latestTag === '') {
     $newTag = $preType !== null ? "v1.0.0-{$preType}.1" : 'v1.0.0';
