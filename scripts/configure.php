@@ -14,6 +14,11 @@ if (file_exists($autoload)) {
 $options = getopt('', ['package:', 'namespace:', 'description:', 'keep']);
 $options = is_array($options) ? $options : [];
 
+if (! stream_isatty(STDIN) && ! isset($options['package'])) {
+    echo "Non-interactive shell detected. Run 'composer oe:init' to configure your package.\n";
+    exit(0);
+}
+
 $ask = static function (string $key, string $label, string $default) use ($options): string {
     if (isset($options[$key]) && is_string($options[$key]) && $options[$key] !== '') {
         return $options[$key];
