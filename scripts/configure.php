@@ -14,11 +14,6 @@ if (file_exists($autoload)) {
 $options = getopt('', ['package:', 'namespace:', 'description:', 'keep']);
 $options = is_array($options) ? $options : [];
 
-if (! stream_isatty(STDIN) && ! isset($options['package'])) {
-    echo "Non-interactive shell detected. Run 'composer oe:init' to configure your package.\n";
-    exit(0);
-}
-
 $ask = static function (string $key, string $label, string $default) use ($options): string {
     if (isset($options[$key]) && is_string($options[$key]) && $options[$key] !== '') {
         return $options[$key];
@@ -26,10 +21,6 @@ $ask = static function (string $key, string $label, string $default) use ($optio
 
     if (function_exists('Laravel\\Prompts\\text') && stream_isatty(STDIN)) {
         return text(label: $label, default: $default);
-    }
-
-    if (! stream_isatty(STDIN)) {
-        return $default;
     }
 
     echo "{$label} [{$default}]: ";
@@ -114,10 +105,6 @@ foreach ($directories as $directory) {
             $replaceInFile($fileInfo->getPathname());
         }
     }
-}
-
-if (! array_key_exists('keep', $options)) {
-    @unlink(__FILE__);
 }
 
 echo PHP_EOL."Configured {$package} ({$namespace}).".PHP_EOL;
