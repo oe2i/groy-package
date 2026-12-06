@@ -54,10 +54,12 @@ composer create-project oe2i/groy-package my-package
 cd my-package
 ```
 
-The `post-create-project-cmd` script ([`scripts/configure.php`](scripts/configure.php)) will prompt for your new package name (`vendor/package`), PSR-4 namespace, and description, update all references, and remove itself automatically. If you cloned the repository instead of using `create-project`, run:
+The `post-create-project-cmd` script ([`scripts/configure.php`](scripts/configure.php)) will prompt for your new package name (`vendor/package`), PSR-4 namespace, and description, update all references, and remove itself automatically. If you cloned the repository instead of using `create-project` (or want to re-run setup), run:
 
 ```bash
 composer oe:init
+# Or pass values directly via flags:
+composer oe:init -- --package="vendor/my-package" --namespace="Vendor\\MyPackage" --description="My package description"
 ```
 
 See [docs/starter-kit.md](docs/starter-kit.md) for details.
