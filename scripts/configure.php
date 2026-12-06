@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use function Laravel\Prompts\confirm;
 use function Laravel\Prompts\text;
 
 $root = dirname(__DIR__);
@@ -29,9 +30,34 @@ $ask = static function (string $key, string $label, string $default) use ($optio
     return $input !== '' ? $input : $default;
 };
 
-$package = $ask('package', 'Package name (vendor/package)', 'oe2i/groy-package');
-$namespace = $ask('namespace', 'PSR-4 Namespace', 'Groy\\Package');
+$confirm = static function (string $label, bool $default = true) use ($options): bool {
+    if (isset($options['keep'])) {
+        return false;
+    }
+
+    if (function_exists('Laravel\\Prompts\\confirm') && stream_isatty(STDIN) && PHP_OS_FAMILY !== 'Windows') {
+        return confirm(label: $label, default: $default);
+    }
+
+    $hint = $default ? 'Y/n' : 'y/N';
+    echo "{$label} [{$hint}]: ";
+    $input = strtolower(trim((string) fgets(STDIN)));
+
+    if ($input === '') {
+        return $default;
+    }
+
+    return in_array($input, ['y', 'yes'], true);
+};
+
+$package = $ask('package', 'Package name (vendor/package)', 'oe2i/package');
+$namespace = $ask('namespace', 'PSR-4 Namespace', 'Oe2i\\Package');
 $description = $ask('description', 'Description', 'Opinionated Laravel 13 package starter kit.');
+$removePostCreate = $confirm('Remove post-create-project-cmd from composer.json?', true);
+
+$packageSlug = str_contains($package, '/') ? explode('/', $package, 2)[1] : $package;
+$studlyPackage = str_replace(' ', '', ucwords(str_replace(['-', '_'], ' ', $packageSlug)));
+$providerName = "{$studlyPackage}ServiceProvider";
 
 $namespaceEscaped = str_replace('\\', '\\\\', $namespace);
 $repoUrl = "https://github.com/{$package}";
@@ -40,19 +66,21 @@ $composerPath = "{$root}/composer.json";
 $composer = file_get_contents($composerPath);
 if ($composer !== false) {
     $composer = str_replace(
-        ['oe2i/groy-package', 'Groy\\\\Package', 'Opinionated Laravel 13 package starter kit.'],
-        [$package, $namespaceEscaped, $description],
+        ['oe2i/package', 'Oe2i\\\\Package', 'PackageServiceProvider', 'Opinionated Laravel 13 package starter kit.'],
+        [$package, $namespaceEscaped, $providerName, $description],
         $composer
     );
 
     $data = json_decode($composer, true);
     if (is_array($data)) {
-        unset($data['scripts']['post-create-project-cmd']);
+        if ($removePostCreate) {
+            unset($data['scripts']['post-create-project-cmd']);
+        }
         file_put_contents($composerPath, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES).PHP_EOL);
     }
 }
 
-$replaceInFile = static function (string $file) use ($package, $namespace, $repoUrl): void {
+$replaceInFile = static function (string $file) use ($package, $namespace, $repoUrl, $packageSlug, $providerName): void {
     if (! is_file($file)) {
         return;
     }
@@ -63,8 +91,26 @@ $replaceInFile = static function (string $file) use ($package, $namespace, $repo
     }
 
     $updated = str_replace(
-        ['oe2i/groy-package', 'Groy\\Package', 'https://github.com/oe2i/groy-package'],
-        [$package, $namespace, $repoUrl],
+        [
+            'oe2i/package',
+            'Oe2i\\Package',
+            'https://github.com/oe2i/package',
+            'PackageServiceProvider',
+            'config/package.php',
+            "config_path('package.php')",
+            "'package-config'",
+            ", 'package')",
+        ],
+        [
+            $package,
+            $namespace,
+            $repoUrl,
+            $providerName,
+            "config/{$packageSlug}.php",
+            "config_path('{$packageSlug}.php')",
+            "'{$packageSlug}-config'",
+            ", '{$packageSlug}')",
+        ],
         $content
     );
 
@@ -105,6 +151,18 @@ foreach ($directories as $directory) {
             $replaceInFile($fileInfo->getPathname());
         }
     }
+}
+
+$configSource = "{$root}/config/package.php";
+$configTarget = "{$root}/config/{$packageSlug}.php";
+if ($packageSlug !== 'package' && is_file($configSource)) {
+    rename($configSource, $configTarget);
+}
+
+$providerSource = "{$root}/src/Providers/PackageServiceProvider.php";
+$providerTarget = "{$root}/src/Providers/{$providerName}.php";
+if ($providerName !== 'PackageServiceProvider' && is_file($providerSource)) {
+    rename($providerSource, $providerTarget);
 }
 
 echo PHP_EOL."Configured {$package} ({$namespace}).".PHP_EOL;

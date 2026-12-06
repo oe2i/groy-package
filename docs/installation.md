@@ -8,11 +8,11 @@
 ## Install via Composer
 
 ```bash
-composer require oe2i/groy-package
+composer require oe2i/package
 ```
 
 ## Publish Configuration
 
 ```bash
-php artisan vendor:publish --tag="groy-package-config"
+php artisan vendor:publish --tag="package-config"
 ```
