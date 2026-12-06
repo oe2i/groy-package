@@ -19,7 +19,7 @@ $ask = static function (string $key, string $label, string $default) use ($optio
         return $options[$key];
     }
 
-    if (function_exists('Laravel\\Prompts\\text') && stream_isatty(STDIN)) {
+    if (function_exists('Laravel\\Prompts\\text') && stream_isatty(STDIN) && PHP_OS_FAMILY !== 'Windows') {
         return text(label: $label, default: $default);
     }
 
