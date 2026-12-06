@@ -29,8 +29,8 @@ $ask = static function (string $key, string $label, string $default) use ($optio
     return $input !== '' ? $input : $default;
 };
 
-$package = $ask('package', 'Package name (vendor/package)', 'oe2i/groy-package');
-$namespace = $ask('namespace', 'PSR-4 Namespace', 'Groy\\Package');
+$package = $ask('package', 'Package name (vendor/package)', 'oe2i/package');
+$namespace = $ask('namespace', 'PSR-4 Namespace', 'Oe2i\\Package');
 $description = $ask('description', 'Description', 'Opinionated Laravel 13 package starter kit.');
 
 $namespaceEscaped = str_replace('\\', '\\\\', $namespace);
@@ -40,7 +40,7 @@ $composerPath = "{$root}/composer.json";
 $composer = file_get_contents($composerPath);
 if ($composer !== false) {
     $composer = str_replace(
-        ['oe2i/groy-package', 'Groy\\\\Package', 'Opinionated Laravel 13 package starter kit.'],
+        ['oe2i/package', 'Oe2i\\\\Package', 'Opinionated Laravel 13 package starter kit.'],
         [$package, $namespaceEscaped, $description],
         $composer
     );
@@ -63,7 +63,7 @@ $replaceInFile = static function (string $file) use ($package, $namespace, $repo
     }
 
     $updated = str_replace(
-        ['oe2i/groy-package', 'Groy\\Package', 'https://github.com/oe2i/groy-package'],
+        ['oe2i/package', 'Oe2i\\Package', 'https://github.com/oe2i/package'],
         [$package, $namespace, $repoUrl],
         $content
     );

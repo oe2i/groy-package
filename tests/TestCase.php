@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Groy\Package\Tests;
+namespace Oe2i\Package\Tests;
 
-use Groy\Package\Providers\PackageServiceProvider;
+use Oe2i\Package\Providers\PackageServiceProvider;
 use Orchestra\Testbench\TestCase as Orchestra;
 
 abstract class TestCase extends Orchestra

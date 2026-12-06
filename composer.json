@@ -1,10 +1,10 @@
 {
   "$schema": "https://getcomposer.org/schema.json",
-  "name": "oe2i/groy-package",
+  "name": "oe2i/package",
   "description": "Opinionated Laravel 13 package starter kit.",
   "type": "library",
   "license": "MIT",
-  "homepage": "https://github.com/oe2i/groy-package",
+  "homepage": "https://github.com/oe2i/package",
   "keywords": [
     "oe2i",
     "groy",
@@ -29,8 +29,8 @@
   ],
   "support": {
     "email": "hi@oe2i.com",
-    "issues": "https://github.com/oe2i/groy-package/issues",
-    "source": "https://github.com/oe2i/groy-package"
+    "issues": "https://github.com/oe2i/package/issues",
+    "source": "https://github.com/oe2i/package"
   },
   "prefer-stable": true,
   "minimum-stability": "stable",
@@ -69,18 +69,18 @@
   },
   "autoload": {
     "psr-4": {
-      "Groy\\Package\\": "src/"
+      "Oe2i\\Package\\": "src/"
     }
   },
   "autoload-dev": {
     "psr-4": {
-      "Groy\\Package\\Tests\\": "tests/"
+      "Oe2i\\Package\\Tests\\": "tests/"
     }
   },
   "extra": {
     "laravel": {
       "providers": [
-        "Groy\\Package\\Providers\\PackageServiceProvider"
+        "Oe2i\\Package\\Providers\\PackageServiceProvider"
       ]
     }
   },

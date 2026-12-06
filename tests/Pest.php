@@ -2,6 +2,6 @@
 
 declare(strict_types=1);
 
-use Groy\Package\Tests\TestCase;
+use Oe2i\Package\Tests\TestCase;
 
 uses(TestCase::class)->in('Feature', 'Unit');

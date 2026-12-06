@@ -3,11 +3,11 @@
 <h1>📦 GROY PACKAGE</h1>
 <p><strong>Opinionated Laravel 13 Package Starter Kit</strong> <a href="https://oe2i.com"><img src="https://img.shields.io/badge/%C2%A9%202026-Oe2i%E2%84%A2-black?style=flat-square" alt="© 2026 Oe2i™" valign="middle" /></a></p>
 
-[![CI](https://github.com/oe2i/groy-package/actions/workflows/ci.yml/badge.svg)](https://github.com/oe2i/groy-package/actions/workflows/ci.yml)
-[![Tests](https://github.com/oe2i/groy-package/actions/workflows/tests.yml/badge.svg)](https://github.com/oe2i/groy-package/actions/workflows/tests.yml)
-[![Latest Release](https://img.shields.io/github/v/release/oe2i/groy-package?style=flat-square&include_prereleases)](https://github.com/oe2i/groy-package/releases)
-[![Total Downloads](https://img.shields.io/packagist/dt/oe2i/groy-package?style=flat-square)](https://packagist.org/packages/oe2i/groy-package)
-[![License](https://img.shields.io/github/license/oe2i/groy-package?style=flat-square)](LICENSE)
+[![CI](https://github.com/oe2i/package/actions/workflows/ci.yml/badge.svg)](https://github.com/oe2i/package/actions/workflows/ci.yml)
+[![Tests](https://github.com/oe2i/package/actions/workflows/tests.yml/badge.svg)](https://github.com/oe2i/package/actions/workflows/tests.yml)
+[![Latest Release](https://img.shields.io/github/v/release/oe2i/package?style=flat-square&include_prereleases)](https://github.com/oe2i/package/releases)
+[![Total Downloads](https://img.shields.io/packagist/dt/oe2i/package?style=flat-square)](https://packagist.org/packages/oe2i/package)
+[![License](https://img.shields.io/github/license/oe2i/package?style=flat-square)](LICENSE)
 
 [![PHP](https://img.shields.io/badge/PHP-8.5%2B-777BB4?style=flat-square&logo=php&logoColor=white)](https://www.php.net/)
 [![Laravel](https://img.shields.io/badge/Laravel-13.x-FF2D20?style=flat-square&logo=laravel&logoColor=white)](https://laravel.com/)
@@ -18,7 +18,7 @@
 
 </div>
 
-**Groy Package** (`oe2i/groy-package`) is an opinionated Laravel 13 package starter kit by **Oe2i**, pre-configured with PHP 8.5, Orchestra Testbench, Pest 5, PHPStan (`level: max`), Laravel Pint, Rector, and Peck.
+**Groy Package** (`oe2i/package`) is an opinionated Laravel 13 package starter kit by **Oe2i**, pre-configured with PHP 8.5, Orchestra Testbench, Pest 5, PHPStan (`level: max`), Laravel Pint, Rector, and Peck.
 
 <details>
 <summary>Table of Contents</summary>
@@ -50,7 +50,7 @@
 Create a new Laravel 13 package from this starter kit:
 
 ```bash
-composer create-project oe2i/groy-package my-package
+composer create-project oe2i/package my-package
 cd my-package
 ```
 
@@ -80,7 +80,7 @@ See [docs/starter-kit.md](docs/starter-kit.md) for details.
 
 ## Contributing to This Starter Kit
 
-The sections below are for maintaining and contributing to `oe2i/groy-package` itself.
+The sections below are for maintaining and contributing to `oe2i/package` itself.
 
 ### Local Development & Verification
 
@@ -89,7 +89,7 @@ The sections below are for maintaining and contributing to `oe2i/groy-package` i
    composer install
    ```
 2. **Verify Orchestra Testbench & Pest**:
-   - Ensure `tests/TestCase.php` extends `Orchestra\Testbench\TestCase` and registers `Groy\Package\Providers\PackageServiceProvider` in `getPackageProviders()`.
+   - Ensure `tests/TestCase.php` extends `Orchestra\Testbench\TestCase` and registers `Oe2i\Package\Providers\PackageServiceProvider` in `getPackageProviders()`.
    - Run the test suite:
      ```bash
      composer oe:pest
@@ -179,7 +179,7 @@ See [CHANGELOG.md](CHANGELOG.md) for a history of notable changes.
 
 ## Support
 
-- 🐛 [Issues](https://github.com/oe2i/groy-package/issues)
+- 🐛 [Issues](https://github.com/oe2i/package/issues)
 
 ---
 
