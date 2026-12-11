@@ -25,6 +25,7 @@
 <summary>Table of Contents</summary>
 
 - [Requirements](#requirements)
+- [Included Packages](#included-packages)
 - [Building a Package (Using This Starter Kit)](#building-a-package-using-this-starter-kit)
 - [Documentation](#documentation)
 - [Contributing to This Starter Kit](#contributing-to-this-starter-kit)
@@ -43,6 +44,25 @@
 - **PHP** `^8.5`
 - **Laravel** `^13.0`
 - **Composer** `^2.x`
+
+---
+
+## Included Packages
+
+**Runtime (`require`):**
+- [`laravel/framework`](https://laravel.com/docs/13.x) (`^13.0`) — Core Laravel framework.
+- [`laravel/prompts`](https://laravel.com/docs/13.x/prompts) (`^0.3.27`) — Interactive CLI prompts used by [`scripts/configure.php`](scripts/configure.php) on POSIX terminals.
+- [`symfony/intl`](https://symfony.com/doc/current/components/intl.html) (`^8.2`) — Locale, country, currency, and language data ([setup & usage](docs/intl.md)).
+- [`symfony/stopwatch`](https://symfony.com/doc/current/components/stopwatch.html) (`^8.2`) — Performance profiling and execution timing ([setup & usage](docs/stopwatch.md)).
+
+**Development (`require-dev`):**
+- [`pestphp/pest`](https://pestphp.com/docs) (`^5.3`) — Testing framework, with `agent`, `arch`, `browser`, `evals`, `faker`, `laravel`, `livewire`, `phpstan`, `profanity`, `rector`, `stressless`, and `type-coverage` plugins ([testing docs](docs/testing.md)).
+- [`orchestra/testbench`](https://packages.tools/testbench) (`^11.0`) — Laravel package testing harness ([testing docs](docs/testing.md)).
+- [`phpstan/phpstan`](https://phpstan.org/user-guide/getting-started) (`^2.2`) & [`larastan/larastan`](https://github.com/larastan/larastan) (`^3.15`) — Static analysis at `level: max` (configured in [`phpstan.neon`](phpstan.neon)).
+- [`laravel/pint`](https://laravel.com/docs/13.x/pint) (`^1.27`) — Opinionated PHP code style fixer (configured in [`pint.json`](pint.json)).
+- [`rector/rector`](https://getrector.com/documentation) (`^2.8`) & [`driftingly/rector-laravel`](https://github.com/driftingly/rector-laravel) (`^2.7`) — Automated refactoring for PHP 8.5 & Laravel 13 (configured in [`rector.php`](rector.php)).
+- [`peckphp/peck`](https://github.com/peckphp/peck) (`^0.3.0`) — Spell and typo checker (configured in [`peck.json`](peck.json)).
+- [`roave/security-advisories`](https://github.com/Roave/SecurityAdvisories) — Prevents installing dependencies with known security vulnerabilities.
 
 ---
 
