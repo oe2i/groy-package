@@ -34,6 +34,7 @@
   - [CI, Commits & Push Workflow](#ci-commits--push-workflow)
 - [Changelog](#changelog)
 - [Maintainer](#maintainer)
+- [Support](#support)
 
 </details>
 
@@ -127,6 +128,7 @@ composer oe:pest        # Run Pest tests
 composer oe:dirty       # Run Pest tests on uncommitted changes
 composer oe:coverage    # Run Pest with coverage
 composer oe:parallel    # Run Pest in parallel
+composer oe:tia         # Run Pest with Test Impact Analysis
 composer oe:mutate      # Run Pest mutation testing
 composer oe:type        # Type coverage check (min 90%)
 composer oe:stan        # PHPStan / Larastan analysis
@@ -147,6 +149,7 @@ composer test:type-coverage # Enforce minimum 90% Pest type coverage
 composer ci:check       # Alias for oe:ci
 composer oe:init        # Initialize package name, namespace, and description
 composer oe:push-spartan # Run full CI checks and push to spartan
+composer oe:sync-spartan-main # Sync spartan dev branch with origin/main and push
 composer oe:release      # Run CI, push spartan, merge to main, and release
 composer release         # Merge spartan to main and create a tag / GitHub release
 ```
@@ -156,9 +159,10 @@ composer release         # Merge spartan to main and create a tag / GitHub relea
 ## Releases
 
 **Workflow:**
-1. Develop and commit changes on `main` (`.githooks/pre-commit` automatically formats staged PHP files with Pint).
-2. Merge `main` into `spartan` when ready to release (or use `composer oe:push-spartan` to run `oe:ci` before pushing).
-3. Run `composer oe:release` (or `composer release`) from `spartan`—this runs CI, pushes `spartan`, merges `spartan` into `main`, creates the tag/GitHub release on `main`, and switches back to `spartan` (or include `[release:major|minor|patch]` in a PR merged to `main` to trigger [`.github/workflows/release.yml`](.github/workflows/release.yml)):
+1. Develop and commit changes on `spartan` (your permanent dev branch; `.githooks/pre-commit` automatically formats staged PHP files with Pint).
+2. Run `composer oe:push-spartan` to run `oe:ci` before pushing to `spartan`.
+3. Run `composer oe:release` (or `composer release`) from `spartan`—this runs CI, pushes `spartan`, merges `spartan` into `main` (your release branch), creates the tag/GitHub release on `main`, and switches back to `spartan` (or include `[release:major|minor|patch]` in a PR merged to `main` to trigger [`.github/workflows/release.yml`](.github/workflows/release.yml)).
+4. Pushing to `main` automatically triggers [`.github/workflows/sync-spartan.yml`](.github/workflows/sync-spartan.yml) to merge `main` back into `spartan` (or run `composer oe:sync-spartan-main` locally).
 
 ```bash
 composer oe:release -- <major|minor|patch> [--alpha|--beta|--rc]
