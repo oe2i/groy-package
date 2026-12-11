@@ -60,7 +60,7 @@ The `post-create-project-cmd` script ([`scripts/configure.php`](scripts/configur
 ```bash
 composer oe:init
 # Or pass values directly via flags:
-composer oe:init -- --package="vendor/my-package" --namespace="Vendor\\MyPackage" --description="My package description"
+composer oe:init -- --package="vendor/my-package" --namespace="Vendor\MyPackage" --description="My package description"
 ```
 
 See [docs/starter-kit.md](docs/starter-kit.md) for details.
