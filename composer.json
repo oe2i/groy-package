@@ -1,10 +1,10 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "oe2i/package",
+    "name": "oe2i/packager",
     "description": "Opinionated Laravel 13 package starter kit.",
     "type": "library",
     "license": "MIT",
-    "homepage": "https://github.com/oe2i/package",
+    "homepage": "https://github.com/oe2i/packager",
     "keywords": [
         "oe2i",
         "laravel",
@@ -28,8 +28,8 @@
     ],
     "support": {
         "email": "hi@oe2i.com",
-        "issues": "https://github.com/oe2i/package/issues",
-        "source": "https://github.com/oe2i/package"
+        "issues": "https://github.com/oe2i/packager/issues",
+        "source": "https://github.com/oe2i/packager"
     },
     "prefer-stable": true,
     "minimum-stability": "stable",
@@ -68,18 +68,18 @@
     },
     "autoload": {
         "psr-4": {
-            "Oe2i\\Package\\": "src/"
+            "Oe2i\\Packager\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Oe2i\\Package\\Tests\\": "tests/"
+            "Oe2i\\Packager\\Tests\\": "tests/"
         }
     },
     "extra": {
         "laravel": {
             "providers": [
-                "Oe2i\\Package\\Providers\\PackageServiceProvider"
+                "Oe2i\\Packager\\Providers\\PackagerServiceProvider"
             ]
         }
     },
@@ -122,17 +122,17 @@
         "oe:stan": "./vendor/bin/phpstan analyse --memory-limit=2G",
         "oe:type": "./vendor/bin/pest --type-coverage --memory-limit=2G --min=90 --coverage-filter=src",
         "oe:test": [
-            "@php -r \"print(PHP_EOL.'▶ Running profanity check…'.PHP_EOL);\"",
+            "@php -r \"print(PHP_EOL.'\u25b6 Running profanity check\u2026'.PHP_EOL);\"",
             "@oe:profanity",
-            "@php -r \"print(PHP_EOL.'▶ Running type coverage...'.PHP_EOL);\"",
+            "@php -r \"print(PHP_EOL.'\u25b6 Running type coverage...'.PHP_EOL);\"",
             "@oe:type",
-            "@php -r \"print(PHP_EOL.'▶ Running tests and coverage…'.PHP_EOL);\"",
+            "@php -r \"print(PHP_EOL.'\u25b6 Running tests and coverage\u2026'.PHP_EOL);\"",
             "@oe:coverage",
-            "@php -r \"print(PHP_EOL.'▶ Running pint…'.PHP_EOL);\"",
+            "@php -r \"print(PHP_EOL.'\u25b6 Running pint\u2026'.PHP_EOL);\"",
             "@oe:pint",
-            "@php -r \"print(PHP_EOL.'▶ Running rector dry-run…'.PHP_EOL);\"",
+            "@php -r \"print(PHP_EOL.'\u25b6 Running rector dry-run\u2026'.PHP_EOL);\"",
             "@oe:rector-dry",
-            "@php -r \"print(PHP_EOL.'▶ Running phpstan…'.PHP_EOL);\"",
+            "@php -r \"print(PHP_EOL.'\u25b6 Running phpstan\u2026'.PHP_EOL);\"",
             "@oe:stan"
         ],
         "oe:ci": [
