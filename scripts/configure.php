@@ -67,7 +67,7 @@ $composerPath = "{$root}/composer.json";
 $composer = file_get_contents($composerPath);
 if ($composer !== false) {
     $composer = str_replace(
-        ['oe2i/package', 'Oe2i\\\\Package', 'PackageServiceProvider', 'Opinionated Laravel 13 package starter kit.'],
+        ['oe2i/packager', 'Oe2i\\\\Packager', 'PackagerServiceProvider', 'Opinionated Laravel 13 package starter kit.'],
         [$package, $namespaceEscaped, $providerName, $description],
         $composer
     );
@@ -93,14 +93,14 @@ $replaceInFile = static function (string $file) use ($package, $namespace, $repo
 
     $updated = str_replace(
         [
-            'oe2i/package',
-            'Oe2i\\Package',
-            'https://github.com/oe2i/package',
-            'PackageServiceProvider',
-            'config/package.php',
-            "config_path('package.php')",
-            "'package-config'",
-            ", 'package')",
+            'oe2i/packager',
+            'Oe2i\\Packager',
+            'https://github.com/oe2i/packager',
+            'PackagerServiceProvider',
+            'config/packager.php',
+            "config_path('packager.php')",
+            "'packager-config'",
+            ", 'packager')",
         ],
         [
             $package,
@@ -154,15 +154,15 @@ foreach ($directories as $directory) {
     }
 }
 
-$configSource = "{$root}/config/package.php";
+$configSource = "{$root}/config/packager.php";
 $configTarget = "{$root}/config/{$packageSlug}.php";
-if ($packageSlug !== 'package' && is_file($configSource)) {
+if ($packageSlug !== 'packager' && is_file($configSource)) {
     rename($configSource, $configTarget);
 }
 
-$providerSource = "{$root}/src/Providers/PackageServiceProvider.php";
+$providerSource = "{$root}/src/Providers/PackagerServiceProvider.php";
 $providerTarget = "{$root}/src/Providers/{$providerName}.php";
-if ($providerName !== 'PackageServiceProvider' && is_file($providerSource)) {
+if ($providerName !== 'PackagerServiceProvider' && is_file($providerSource)) {
     rename($providerSource, $providerTarget);
 }
 
