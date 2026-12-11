@@ -1,13 +1,13 @@
 <div align="center">
 
-<h1>📦Package</h1>
+<h1>📦Oe2i™ Packager</h1>
 <p><strong>Opinionated Laravel 13 Package Starter Kit</strong></p>
 
-[![CI](https://github.com/oe2i/package/actions/workflows/ci.yml/badge.svg)](https://github.com/oe2i/package/actions/workflows/ci.yml)
-[![Tests](https://img.shields.io/github/actions/workflow/status/oe2i/package/tests.yml?style=flat-square&label=Tests)](https://github.com/oe2i/package/actions/workflows/tests.yml)
-[![Latest Release](https://img.shields.io/github/v/release/oe2i/package?style=flat-square&include_prereleases&label=Latest%20Release)](https://github.com/oe2i/package/releases)
-[![Total Downloads](https://img.shields.io/packagist/dt/oe2i/package?style=flat-square&label=Downloads)](https://packagist.org/packages/oe2i/package)
-[![License](https://img.shields.io/github/license/oe2i/package?style=flat-square&label=License)](LICENSE)
+[![CI](https://github.com/oe2i/packager/actions/workflows/ci.yml/badge.svg)](https://github.com/oe2i/packager/actions/workflows/ci.yml)
+[![Tests](https://img.shields.io/github/actions/workflow/status/oe2i/packager/tests.yml?style=flat-square&label=Tests)](https://github.com/oe2i/packager/actions/workflows/tests.yml)
+[![Latest Release](https://img.shields.io/github/v/release/oe2i/packager?style=flat-square&include_prereleases&label=Latest%20Release)](https://github.com/oe2i/packager/releases)
+[![Total Downloads](https://img.shields.io/packagist/dt/oe2i/packager?style=flat-square&label=Downloads)](https://packagist.org/packages/oe2i/packager)
+[![License](https://img.shields.io/github/license/oe2i/packager?style=flat-square&label=License)](LICENSE)
 
 [![PHP](https://img.shields.io/badge/PHP-8.5%2B-777BB4?style=flat-square&logo=php&logoColor=white)](https://www.php.net/)
 [![Laravel](https://img.shields.io/badge/Laravel-13.x-FF2D20?style=flat-square&logo=laravel&logoColor=white)](https://laravel.com/)
@@ -19,7 +19,7 @@
 
 </div>
 
-**Package** (`oe2i/package`) is an opinionated Laravel 13 package starter kit by **Oe2i**, pre-configured with PHP 8.5, Orchestra Testbench, Pest 5, PHPStan (`level: max`), Laravel Pint, Rector, and Peck.
+**Packager** (`oe2i/packager`) is an opinionated Laravel 13 package starter kit by **Oe2i**, pre-configured with PHP 8.5, Orchestra Testbench, Pest 5, PHPStan (`level: max`), Laravel Pint, Rector, and Peck.
 
 <details>
 <summary>Table of Contents</summary>
@@ -34,6 +34,7 @@
   - [CI, Commits & Push Workflow](#ci-commits--push-workflow)
 - [Changelog](#changelog)
 - [Maintainer](#maintainer)
+- [Support](#support)
 
 </details>
 
@@ -71,7 +72,7 @@
 Create a new Laravel 13 package from this starter kit:
 
 ```bash
-composer create-project oe2i/package my-package
+composer create-project oe2i/packager my-package
 cd my-package
 ```
 
@@ -101,7 +102,7 @@ See [docs/starter-kit.md](docs/starter-kit.md) for details.
 
 ## Contributing to This Starter Kit
 
-The sections below are for maintaining and contributing to `oe2i/package` itself.
+The sections below are for maintaining and contributing to `oe2i/packager` itself.
 
 ### Local Development & Verification
 
@@ -110,7 +111,7 @@ The sections below are for maintaining and contributing to `oe2i/package` itself
    composer install
    ```
 2. **Verify Orchestra Testbench & Pest**:
-   - Ensure `tests/TestCase.php` extends `Orchestra\Testbench\TestCase` and registers `Oe2i\Package\Providers\PackageServiceProvider` in `getPackageProviders()`.
+   - Ensure `tests/TestCase.php` extends `Orchestra\Testbench\TestCase` and registers `Oe2i\Packager\Providers\PackagerServiceProvider` in `getPackageProviders()`.
    - Run the test suite:
      ```bash
      composer oe:pest
@@ -127,6 +128,7 @@ composer oe:pest        # Run Pest tests
 composer oe:dirty       # Run Pest tests on uncommitted changes
 composer oe:coverage    # Run Pest with coverage
 composer oe:parallel    # Run Pest in parallel
+composer oe:tia         # Run Pest with Test Impact Analysis
 composer oe:mutate      # Run Pest mutation testing
 composer oe:type        # Type coverage check (min 90%)
 composer oe:stan        # PHPStan / Larastan analysis
@@ -147,6 +149,7 @@ composer test:type-coverage # Enforce minimum 90% Pest type coverage
 composer ci:check       # Alias for oe:ci
 composer oe:init        # Initialize package name, namespace, and description
 composer oe:push-spartan # Run full CI checks and push to spartan
+composer oe:sync-spartan-main # Sync spartan dev branch with origin/main and push
 composer oe:release      # Run CI, push spartan, merge to main, and release
 composer release         # Merge spartan to main and create a tag / GitHub release
 ```
@@ -156,9 +159,10 @@ composer release         # Merge spartan to main and create a tag / GitHub relea
 ## Releases
 
 **Workflow:**
-1. Develop and commit changes on `main` (`.githooks/pre-commit` automatically formats staged PHP files with Pint).
-2. Merge `main` into `spartan` when ready to release (or use `composer oe:push-spartan` to run `oe:ci` before pushing).
-3. Run `composer oe:release` (or `composer release`) from `spartan`—this runs CI, pushes `spartan`, merges `spartan` into `main`, creates the tag/GitHub release on `main`, and switches back to `spartan` (or include `[release:major|minor|patch]` in a PR merged to `main` to trigger [`.github/workflows/release.yml`](.github/workflows/release.yml)):
+1. Develop and commit changes on `spartan` (your permanent dev branch; `.githooks/pre-commit` automatically formats staged PHP files with Pint).
+2. Run `composer oe:push-spartan` to run `oe:ci` before pushing to `spartan`.
+3. Run `composer oe:release` (or `composer release`) from `spartan`—this runs CI, pushes `spartan`, merges `spartan` into `main` (your release branch), creates the tag/GitHub release on `main`, and switches back to `spartan` (or include `[release:major|minor|patch]` in a PR merged to `main` to trigger [`.github/workflows/release.yml`](.github/workflows/release.yml)).
+4. Pushing to `main` automatically triggers [`.github/workflows/sync-spartan.yml`](.github/workflows/sync-spartan.yml) to merge `main` back into `spartan` (or run `composer oe:sync-spartan-main` locally).
 
 ```bash
 composer oe:release -- <major|minor|patch> [--alpha|--beta|--rc]
@@ -200,7 +204,7 @@ See [CHANGELOG.md](CHANGELOG.md) for a history of notable changes.
 
 ## Support
 
-- 🐛 [Issues](https://github.com/oe2i/package/issues)
+- 🐛 [Issues](https://github.com/oe2i/packagerr/issues)
 
 ---
 

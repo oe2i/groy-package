@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Oe2i\Package\Tests;
+namespace Oe2i\Packager\Tests;
 
-use Oe2i\Package\Providers\PackageServiceProvider;
+use Oe2i\Packager\Providers\PackagerServiceProvider;
 use Orchestra\Testbench\TestCase as Orchestra;
 
 abstract class TestCase extends Orchestra
@@ -15,7 +15,7 @@ abstract class TestCase extends Orchestra
     protected function getPackageProviders($app): array
     {
         return [
-            PackageServiceProvider::class,
+            PackagerServiceProvider::class,
         ];
     }
 }

@@ -3,7 +3,7 @@
 Create a new Laravel 13 package from this starter kit:
 
 ```bash
-composer create-project oe2i/package my-package
+composer create-project oe2i/packager my-package
 ```
 
 The `post-create-project-cmd` script (`scripts/configure.php`) will:

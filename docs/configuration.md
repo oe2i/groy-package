@@ -1,6 +1,6 @@
 # Configuration
 
-After publishing the configuration file, you can customize options in `config/package.php`:
+After publishing the configuration file, you can customize options in `config/packager.php`:
 
 ```php
 <?php

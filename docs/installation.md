@@ -8,7 +8,7 @@
 ## Install via Composer
 
 ```bash
-composer require oe2i/package
+composer require oe2i/packager
 ```
 
 ## Publish Configuration
