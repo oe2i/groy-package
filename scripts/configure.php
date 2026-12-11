@@ -52,6 +52,7 @@ $confirm = static function (string $label, bool $default = true) use ($options):
 
 $package = $ask('package', 'Package name (vendor/package)', 'oe2i/package');
 $namespace = $ask('namespace', 'PSR-4 Namespace', 'Oe2i\\Package');
+$namespace = preg_replace('/\\\\+/', '\\', $namespace) ?? $namespace;
 $description = $ask('description', 'Description', 'Opinionated Laravel 13 package starter kit.');
 $removePostCreate = $confirm('Remove post-create-project-cmd from composer.json?', true);
 
