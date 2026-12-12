@@ -12,8 +12,37 @@ if (file_exists($autoload)) {
     require $autoload;
 }
 
-$options = getopt('', ['package:', 'namespace:', 'description:', 'keep']);
+$options = getopt('', ['package:', 'namespace:', 'description:', 'keep', 'os:']);
 $options = is_array($options) ? $options : [];
+
+$hasDirectFlags = isset($options['package']) || isset($options['namespace']) || isset($options['description']) || isset($options['keep']);
+
+if (! $hasDirectFlags) {
+    $defaultOs = PHP_OS_FAMILY === 'Windows' ? '1' : '2';
+    $osChoice = isset($options['os']) && is_string($options['os']) ? strtolower($options['os']) : '';
+
+    if ($osChoice === '') {
+        echo 'Select OS environment:'.PHP_EOL;
+        echo '  [1] Windows (PowerShell)'.PHP_EOL;
+        echo '  [2] macOS / Linux (Bash)'.PHP_EOL;
+        echo "Choice [{$defaultOs}]: ";
+        $input = strtolower(trim((string) fgets(STDIN)));
+        $osChoice = $input !== '' ? $input : $defaultOs;
+    }
+
+    if (in_array($osChoice, ['1', 'win', 'windows', 'ps1', 'powershell'], true)) {
+        $psScript = "{$root}/scripts/configure.ps1";
+        $shell = trim((string) shell_exec('where pwsh 2>nul')) !== '' ? 'pwsh' : 'powershell';
+        passthru("{$shell} -NoProfile -ExecutionPolicy Bypass -File ".escapeshellarg($psScript), $exitCode);
+        exit($exitCode);
+    }
+
+    if (in_array($osChoice, ['2', 'unix', 'linux', 'mac', 'macos', 'bash', 'sh'], true)) {
+        $shScript = "{$root}/scripts/configure.sh";
+        passthru('bash '.escapeshellarg($shScript), $exitCode);
+        exit($exitCode);
+    }
+}
 
 $ask = static function (string $key, string $label, string $default) use ($options): string {
     if (isset($options[$key]) && is_string($options[$key]) && $options[$key] !== '') {
