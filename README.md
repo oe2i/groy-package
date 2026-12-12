@@ -99,6 +99,7 @@ Next, add your GitHub repository as the `origin` remote:
 
 ```bash
 git remote add origin git@github.com:<vendor>/<package>.git
+git switch -c spartan
 ```
 
 See [docs/starter-kit.md](docs/starter-kit.md) for details.
