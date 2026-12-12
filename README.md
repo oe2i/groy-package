@@ -89,6 +89,12 @@ composer oe:init -- --package="vendor/my-package" --namespace="Vendor\MyPackage"
 
 You can also run the native scripts directly (`./scripts/configure.ps1` on Windows or `bash scripts/configure.sh` on macOS/Linux).
 
+Then initialize Git (`main` + `spartan` branches, initial commit, and hooks):
+
+```bash
+composer oe:init-git
+```
+
 See [docs/starter-kit.md](docs/starter-kit.md) for details.
 
 ---
@@ -153,6 +159,7 @@ composer types:check    # Run PHPStan / Larastan static analysis
 composer test:type-coverage # Enforce minimum 90% Pest type coverage
 composer ci:check       # Alias for oe:ci
 composer oe:init        # Initialize package name, namespace, and description
+composer oe:init-git    # Initialize git (main + spartan), initial commit, and hooks
 composer oe:push-spartan # Run full CI checks and push to spartan
 composer oe:sync-spartan-main # Sync spartan dev branch with origin/main and push
 composer oe:release      # Run CI, push spartan, merge to main, and release
