@@ -89,7 +89,7 @@ composer oe:init -- --package="vendor/my-package" --namespace="Vendor\MyPackage"
 
 You can also run the native scripts directly (`./scripts/configure.ps1` on Windows or `bash scripts/configure.sh` on macOS/Linux).
 
-Then initialize Git (`main` + `spartan` branches, initial commit, and hooks):
+Then initialize Git (`main` + `spartan` branches, initial commit, hooks, and `origin` remote):
 
 ```bash
 composer oe:init-git
