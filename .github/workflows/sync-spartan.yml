@@ -1,9 +1,8 @@
 name: Sync spartan with main
 
 on:
-  push:
-    branches:
-      - main
+  release:
+    types: [published]
   workflow_dispatch:
 
 concurrency:
@@ -23,10 +22,10 @@ jobs:
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Merge main into spartan
+      - name: Rebase spartan onto main
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B spartan origin/spartan
-          git merge origin/main --no-edit
-          git push origin spartan
+          git rebase origin/main
+          git push --force-with-lease origin spartan
