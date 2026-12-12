@@ -76,13 +76,18 @@ composer create-project oe2i/packager my-package
 cd my-package
 ```
 
-The `post-create-project-cmd` script ([`scripts/configure.php`](scripts/configure.php)) will prompt for your new package name (`vendor/package`), PSR-4 namespace, and description, update all references, and remove itself automatically. If you cloned the repository instead of using `create-project` (or want to re-run setup), run:
+The `post-create-project-cmd` script ([`scripts/configure.php`](scripts/configure.php)) will prompt you to select your OS environment and delegate to the native interactive script—[`scripts/configure.ps1`](scripts/configure.ps1) on Windows (PowerShell) or [`scripts/configure.sh`](scripts/configure.sh) on macOS/Linux (Bash)—to prompt for your new package name (`vendor/package`), PSR-4 namespace, and description, update all references, and remove itself automatically. If you cloned the repository instead of using `create-project` (or want to re-run setup), run:
 
 ```bash
 composer oe:init
-# Or pass values directly via flags:
+# Or specify the OS directly:
+composer oe:init -- --os=windows
+composer oe:init -- --os=unix
+# Or pass values directly via flags (non-interactive):
 composer oe:init -- --package="vendor/my-package" --namespace="Vendor\MyPackage" --description="My package description"
 ```
+
+You can also run the native scripts directly (`./scripts/configure.ps1` on Windows or `bash scripts/configure.sh` on macOS/Linux).
 
 See [docs/starter-kit.md](docs/starter-kit.md) for details.
 
