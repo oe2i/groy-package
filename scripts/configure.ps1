@@ -39,11 +39,13 @@ function Ask-Confirm {
     }
 
     $hint = if ($Default) { 'Y/n' } else { 'y/N' }
-    $inputValue = (Read-Host "$Label [$hint]").Trim().ToLowerInvariant()
+    $raw = Read-Host "$Label [$hint]"
 
-    if ([string]::IsNullOrEmpty($inputValue)) {
+    if ([string]::IsNullOrWhiteSpace($raw)) {
         return $Default
     }
+
+    $inputValue = $raw.Trim().ToLowerInvariant()
 
     return $inputValue -in @('y', 'yes')
 }
