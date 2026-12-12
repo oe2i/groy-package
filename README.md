@@ -166,8 +166,8 @@ composer release         # Merge spartan to main and create a tag / GitHub relea
 **Workflow:**
 1. Develop and commit changes on `spartan` (your permanent dev branch; `.githooks/pre-commit` automatically formats staged PHP files with Pint).
 2. Run `composer oe:push-spartan` to run `oe:ci` before pushing to `spartan`.
-3. Run `composer oe:release` (or `composer release`) from `spartan`—this runs CI, pushes `spartan`, merges `spartan` into `main` (your release branch), creates the tag/GitHub release on `main`, and switches back to `spartan` (or include `[release:major|minor|patch]` in a PR merged to `main` to trigger [`.github/workflows/release.yml`](.github/workflows/release.yml)).
-4. Pushing to `main` automatically triggers [`.github/workflows/sync-spartan.yml`](.github/workflows/sync-spartan.yml) to merge `main` back into `spartan` (or run `composer oe:sync-spartan-main` locally).
+3. Run `composer oe:release` (or `composer release`) from `spartan`—this runs CI, pushes `spartan`, merges `spartan` into `main` (your release branch), creates the tag/GitHub release on `main`, and switches back to `spartan` (or include `[release:major|minor|patch]` in a PR merged to `main` to trigger [`.github/workflows/release.yml`](.github/workflows/release.yml) after `CI` succeeds on `main`).
+4. Publishing a GitHub Release automatically triggers [`.github/workflows/sync-spartan.yml`](.github/workflows/sync-spartan.yml) to rebase `spartan` onto `main` (or run `composer oe:sync-spartan-main` locally).
 
 ```bash
 composer oe:release -- <major|minor|patch> [--alpha|--beta|--rc]
