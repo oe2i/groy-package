@@ -1,10 +1,8 @@
 name: Sync spartan with main
 
 on:
-  workflow_run:
-    workflows: ['Release']
-    types: [completed]
-    branches: [main]
+  release:
+    types: [published]
   workflow_dispatch:
 
 concurrency:
@@ -16,7 +14,6 @@ permissions:
 
 jobs:
   sync:
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
