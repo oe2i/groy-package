@@ -95,6 +95,12 @@ Then initialize Git (`main` + `spartan` branches, initial commit, and hooks):
 composer oe:init-git
 ```
 
+Next, add your GitHub repository as the `origin` remote:
+
+```bash
+git remote add origin https://github.com/<vendor>/<package>.git
+```
+
 See [docs/starter-kit.md](docs/starter-kit.md) for details.
 
 ---
