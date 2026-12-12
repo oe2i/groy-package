@@ -164,6 +164,14 @@
         "oe:release": "@php scripts/release.php --ci",
         "release": "@php scripts/release.php",
         "oe:init": "@php scripts/configure.php",
+        "oe:init-git": [
+            "git init -b main",
+            "git add .",
+            "git commit -m \"chore | setup: initialize package\"",
+            "git switch -c spartan",
+            "@oe:hooks-install"
+        ],
+        "oe:hooks-install": "@php -r \"if (is_dir('.git') && file_exists('.githooks/pre-commit')) { is_dir('.git/hooks') || mkdir('.git/hooks', 0777, true); copy('.githooks/pre-commit', '.git/hooks/pre-commit'); chmod('.git/hooks/pre-commit', 0755); }\"",
         "post-create-project-cmd": [
             "@php scripts/configure.php"
         ],
@@ -199,6 +207,7 @@
         "test:type-coverage": "Enforce minimum 90% Pest type coverage",
         "ci:check": "Run the full CI verification suite",
         "oe:init": "Initialize package name, PSR-4 namespace, and description",
+        "oe:init-git": "Initialize git (main + spartan branches), create initial commit, and install hooks",
         "oe:sync-spartan-main": "Sync the spartan dev branch with origin/main and push",
         "oe:push-spartan": "Run full CI checks and push to the spartan branch",
         "oe:release": "Run full CI checks, push spartan, and create a release",
